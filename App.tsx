@@ -11,14 +11,21 @@ import {
   SafeAreaProvider,
   useSafeAreaInsets,
 } from 'react-native-safe-area-context';
+import Main from './components/Main';
+import Header from './components/Header';
+import Footer from './components/Footer';
 
 function App() {
   const isDarkMode = useColorScheme() === 'dark';
 
   return (
     <SafeAreaProvider>
-      <StatusBar barStyle={isDarkMode ? 'light-content' : 'dark-content'} />
-      <AppContent />
+      <StatusBar hidden={true} />
+      {/* <View> */}
+      <Header />
+      <Main />
+      <Footer />
+      {/* </View> */}
     </SafeAreaProvider>
   );
 }
